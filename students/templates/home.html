@@ -1,0 +1,18 @@
+<h2>Student Profiles</h2>
+
+<a href="{% url 'add_student' %}" style="padding:10px;background:black;color:white;border-radius:5px;text-decoration:none;">
+    Add Student
+</a>
+
+<div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:20px;">
+    {% for student in students %}
+        <div style="width:250px; padding:20px; border:1px solid #ddd; border-radius:10px;">
+            {% if student.profile_image %}
+                <img src="{{ student.profile_image.url }}" style="width:100%; height:200px; object-fit:cover;">
+            {% endif %}
+            <h3>{{ student.name }}</h3>
+            <p>Age: {{ student.age }}</p>
+            <p>Course: {{ student.course }}</p>
+        </div>
+    {% endfor %}
+</div>

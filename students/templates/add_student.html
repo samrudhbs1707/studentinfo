@@ -1,0 +1,10 @@
+<h2>Add Student</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit" style="padding:10px;background:green;color:white;border:none;border-radius:5px;">
+        Save
+    </button>
+</form>
